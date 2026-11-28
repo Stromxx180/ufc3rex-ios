@@ -37,6 +37,11 @@ jobs:
         run: |
           mkdir -p Payload
           cp -r build-ios/Release-iphoneos/ufc3.app Payload/
+          find build-ios -name "*.dylib" -exec cp -L {} Payload/ufc3.app/ \;
+          /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" Payload/ufc3.app/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" Payload/ufc3.app/Info.plist || true
+          otool -L Payload/ufc3.app/ufc3
+          ls -la Payload/ufc3.app/
           zip -r UFC3ReX-unsigned.ipa Payload
 
       - name: Upload IPA
@@ -44,5 +49,6 @@ jobs:
         with:
           name: UFC3ReX-iOS-IPA
           path: UFC3ReX-unsigned.ipa
+
 
 
