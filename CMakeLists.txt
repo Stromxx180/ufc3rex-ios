@@ -35,7 +35,8 @@ if(UFC3_NATIVE_RENDERER)
     ufc3_add_native_renderer(ufc3)
 endif()
 if(IOS)
-    target_link_libraries(ufc3 PRIVATE rex::graphics)
+    target_link_libraries(ufc3 PRIVATE "${CMAKE_BINARY_DIR}/build/rexgraphics.build/$<CONFIG>-iphoneos/librexgraphics.a")
     add_dependencies(ufc3 rexgraphics)
 endif()
+
 
