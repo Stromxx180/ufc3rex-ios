@@ -1,3 +1,5 @@
+﻿#pragma once
+#ifdef _WIN32
 // ufc3 - ufc3.toml health check (player report 2026-11-12: launcher settings ignored).
 //
 // The SDK loads ufc3.toml next to the exe with toml++. If the file does not parse, the SDK drops the
@@ -192,3 +194,8 @@ inline void LogConfigCheck() {
 }
 
 }  // namespace ufc3_config_check
+
+#else
+namespace ufc3_config_check { inline void LogConfigCheck() {} }
+#endif
+

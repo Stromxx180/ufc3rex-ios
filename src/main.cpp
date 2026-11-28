@@ -1,8 +1,9 @@
-// ufc3 - ReXGlue Recompiled Project
+﻿// ufc3 - ReXGlue Recompiled Project
 
 #include "generated/default/ufc3_init.h"
-
 #include "ufc3_app.h"
+
+#ifdef _WIN32
 #include "first_run_save.h"
 #include "import_trace.h"
 #include "save_guard.h"
@@ -28,5 +29,6 @@
 #include "steady_skin_light.h"
 #include "venues.h"
 #include "test_pad.h"
+#endif
 
 REX_DEFINE_APP(ufc3, Ufc3App::Create)
