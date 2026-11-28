@@ -18,6 +18,7 @@ jobs:
       - name: Clone ReXGlue iOS SDK
         run: |
           git clone --recursive https://github.com/vrcnx/rexglue-skate3-ios.git ../rexglue-sdk
+          sed -i '' 's/STREQUAL "Clang"/MATCHES "Clang"/g' ../rexglue-sdk/CMakeLists.txt
 
       - name: Configure & Build SDK for iOS
         run: |
