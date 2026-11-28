@@ -36,4 +36,6 @@ if(UFC3_NATIVE_RENDERER)
 endif()
 if(IOS)
     target_link_libraries(ufc3 PRIVATE rex::graphics)
+    add_dependencies(ufc3 rexgraphics)
 endif()
+
