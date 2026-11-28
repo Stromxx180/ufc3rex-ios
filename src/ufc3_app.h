@@ -1,4 +1,4 @@
-// ufc3 - ReXGlue Recompiled Project
+﻿// ufc3 - ReXGlue Recompiled Project
 //
 // Customize your app by overriding virtual hooks from rex::ReXApp.
 
@@ -7,7 +7,9 @@
 #include <rex/cvar.h>
 #include <rex/filesystem.h>
 #include <rex/rex_app.h>
+#if __has_include(<rex/system/gpu_plugin.h>)
 #include <rex/system/gpu_plugin.h>
+#endif
 
 #include "config_check.h"
 #include "ufc3_paths.h"
@@ -205,6 +207,7 @@ class Ufc3App : public rex::ReXApp {
       return;
     }
 #endif
+#if __has_include(<rex/system/gpu_plugin.h>)
     // Xenos GPU emulation is a runtime-loaded plugin in v0.10; an empty
     // gpu_plugin cvar means no GPU at all.
     if (!config.graphics) {
@@ -213,6 +216,7 @@ class Ufc3App : public rex::ReXApp {
         config.gpu_plugin = "xenos";
       }
     }
+#endif
     // Yuke's engine samples textures through fetch constants typed "invalid";
     // the 360 samples them anyway, the emulator default treats them as unbound,
     // which leaves the 3D fight scene black under the 2D overlay. The flag lives
@@ -322,3 +326,4 @@ class Ufc3App : public rex::ReXApp {
   std::atomic<bool> overlay_capture_pending_{false};
 #endif
 };
+
