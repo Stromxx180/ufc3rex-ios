@@ -42,3 +42,22 @@ int main(int argc, char** argv) {
 }
 #endif
 #endif
+
+#ifndef _WIN32
+void ufc3_bk_tape(rex::ppc::Register&) {}
+void ufc3_cut_hit(rex::ppc::Register&, rex::ppc::Register&, rex::ppc::Register&) {}
+void ufc3_bk_glove(rex::ppc::Register&) {}
+void ufc3_bleed_hit(rex::ppc::Register&) {}
+void ufc3_cut_meter(rex::ppc::Register&, rex::ppc::Register&) {}
+void ufc3_bleed_step(rex::ppc::Register&) {}
+void ufc3_cut_chance(rex::ppc::Register&) {}
+void ufc3_pride_fold(rex::ppc::Register&) {}
+void ufc3_bleed_delay(rex::ppc::Register&, rex::ppc::Register&) {}
+void ufc3_blood_level(rex::ppc::Register&, rex::ppc::Register&, rex::ppc::Register&) {}
+void ufc3_doctor_roll(rex::ppc::Register&, rex::ppc::Register&, rex::ppc::Register&) {}
+void ufc3_doctor_stop(rex::ppc::Register&) {}
+void ufc3_pride_range_end(rex::ppc::Register&) {}
+void ufc3_attire_load_skip(rex::ppc::Register&, rex::ppc::Register&, rex::ppc::Register&) {}
+void ufc3_attire_load_begin(rex::ppc::Register&) {}
+void ufc3_attire_load_rename(rex::ppc::Register&, rex::ppc::Register&, rex::ppc::Register&) {}
+#endif
