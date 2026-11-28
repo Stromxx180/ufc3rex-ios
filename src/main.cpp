@@ -32,3 +32,13 @@
 #endif
 
 REX_DEFINE_APP(ufc3, Ufc3App::Create)
+
+#if defined(__APPLE__)
+#include <TargetConditionals.h>
+#if TARGET_OS_IOS
+extern "C" int rex_ios_main(int argc, char** argv);
+int main(int argc, char** argv) {
+  return rex_ios_main(argc, argv);
+}
+#endif
+#endif
