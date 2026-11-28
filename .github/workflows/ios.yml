@@ -25,6 +25,8 @@ jobs:
           s = open(p).read()
           s = re.sub(r"(?m)^\s*rexglue\s*$", "", s)
           s = re.sub(r"(?<=TARGETS )rexglue\b", "", s)
+          extra = "install(TARGETS rexfilesystem rexgraphics rexui rexaudio rexinput imgui EXPORT rexglueTargets ARCHIVE DESTINATION lib LIBRARY DESTINATION lib)\n"
+          s = re.sub(r"install\s*\(\s*EXPORT\s+\"?rexglueTargets\"?", extra + r"\g<0>", s)
           open(p, "w").write(s)
           '
 
