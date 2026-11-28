@@ -49,6 +49,9 @@ jobs:
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 \
             -DCMAKE_PREFIX_PATH="$PWD/../sdk-install" \
+            -DCMAKE_FIND_ROOT_PATH="$PWD/../sdk-install" \
+            -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH \
+            -Drexglue_DIR="$PWD/../sdk-install/lib/cmake/rexglue" \
             -DUFC3_NATIVE_RENDERER=OFF
           cmake --build build-ios --config Release -- CODE_SIGNING_ALLOWED=NO
 
@@ -63,4 +66,5 @@ jobs:
         with:
           name: UFC3ReX-iOS-IPA
           path: UFC3ReX-unsigned.ipa
+
 
