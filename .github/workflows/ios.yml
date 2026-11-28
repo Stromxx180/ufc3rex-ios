@@ -22,19 +22,10 @@ jobs:
           python3 -c '
           import re
           p = "../rexglue-sdk/cmake/rexglue_install.cmake"
-          lines = open(p).readlines()
-          out = []
-          skip = False
-          for i, l in enumerate(lines, 1):
-              if i == 45 and "install(" in l:
-                  skip = True
-              if skip:
-                  out.append("# " + l)
-                  if ")" in l:
-                      skip = False
-              else:
-                  out.append(l)
-          open(p, "w").writelines(out)
+          s = open(p).read()
+          s = re.sub(r"(?m)^\s*rexglue\s*$", "", s)
+          s = re.sub(r"(?<=TARGETS )rexglue\b", "", s)
+          open(p, "w").write(s)
           '
 
       - name: Configure & Build SDK for iOS
