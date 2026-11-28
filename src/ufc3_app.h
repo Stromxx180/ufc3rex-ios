@@ -99,7 +99,7 @@ class Ufc3App : public rex::ReXApp {
   // Closing the window (X, Alt+F4, the harness's WM_CLOSE) while the game is writing a save:
   // the SDK's close path stops the guest threads and hard-exits at once, which used to cut the
   // save off half written ("game data is damaged" next boot). Wait for the save to finish first.
-  bool OnWindowCloseRequested() override {
+  bool OnWindowCloseRequested() {
     if (!ufc3_save::SaveInProgress()) return true;
     if (close_waiting_.exchange(true)) return false;
     const int wait_ms = REXCVAR_GET(ufc3_save_close_wait_ms);
@@ -326,4 +326,5 @@ class Ufc3App : public rex::ReXApp {
   std::atomic<bool> overlay_capture_pending_{false};
 #endif
 };
+
 
