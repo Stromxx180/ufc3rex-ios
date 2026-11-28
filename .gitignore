@@ -1,0 +1,40 @@
+# Build products
+/out/
+/dist/
+/launcher/bin/
+/launcher/obj/
+/launcher/publish/
+
+# Generated code derived from local game binaries
+/generated/
+
+# Local game files. Keep the note file.
+/assets/*
+!/assets/README.md
+
+# Game files, dumps and packages
+*.xex
+*.dll
+*.iso
+*.7z
+*.rar
+*.zip
+*.bin
+*.dmp
+*.pdb
+
+# Local data and logs
+/userdata/
+/mods/
+ufc3.toml
+*.log
+*.tmp
+
+# Native renderer: fetched and patched by tools/nr_fetch_third_party.py (pins in CREDITS.md)
+/third_party/plume/
+/third_party/XenosRecomp/
+# Pipeline seed (shader content hashes only, no game data) ships with the native build
+!/config/native/pipelines_seed.bin
+
+assets/
+*.iso
