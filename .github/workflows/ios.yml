@@ -23,6 +23,7 @@ jobs:
       - name: Configure & Build UFC3 for iOS
         run: |
           sed -i '' 's|\$<TARGET_FILE:rex::rexglue>|/usr/bin/true|g' generated/rexglue.cmake
+          python3 -c 'import re; p="generated/default/ufc3_init.cpp"; s=open(p).read(); s=re.sub(r"\s*\.codegen_flags\s*=\s*\{[^}]*\},?", "", s); open(p,"w").write(s)'
           cmake -S . -B build-ios -G Xcode \
             -DCMAKE_SYSTEM_NAME=iOS \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
@@ -43,4 +44,5 @@ jobs:
         with:
           name: UFC3ReX-iOS-IPA
           path: UFC3ReX-unsigned.ipa
+
 
