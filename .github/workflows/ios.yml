@@ -19,39 +19,15 @@ jobs:
         run: |
           git clone --recursive https://github.com/vrcnx/rexglue-skate3-ios.git ../rexglue-sdk
           sed -i '' 's/STREQUAL "Clang"/MATCHES "Clang"/g' ../rexglue-sdk/CMakeLists.txt
-          python3 -c '
-          import re
-          p = "../rexglue-sdk/cmake/rexglue_install.cmake"
-          s = open(p).read()
-          s = re.sub(r"(?m)^\s*rexglue\s*$", "", s)
-          s = re.sub(r"(?<=TARGETS )rexglue\b", "", s)
-          extra = "install(TARGETS rexcore rexfilesystem rexgraphics rexui rexaudio rexinput imgui EXPORT rexglueTargets ARCHIVE DESTINATION lib LIBRARY DESTINATION lib)\n"
-          s = re.sub(r"install\s*\(\s*EXPORT\s+\"?rexglueTargets\"?", extra + r"\g<0>", s)
-          open(p, "w").write(s)
-          '
-
-      - name: Configure & Build SDK for iOS
-        run: |
-          cmake -S ../rexglue-sdk -B ../sdk-build -G Xcode \
-            -DCMAKE_SYSTEM_NAME=iOS \
-            -DCMAKE_OSX_ARCHITECTURES=arm64 \
-            -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 \
-            -DCMAKE_INSTALL_PREFIX="$PWD/../sdk-install" \
-            -DREXGLUE_USE_VULKAN=ON
-          cmake --build ../sdk-build --config Release --target install -- CODE_SIGNING_ALLOWED=NO
 
       - name: Configure & Build UFC3 for iOS
-        env:
-          UFC3_SDK: ${{ github.workspace }}/../sdk-install
         run: |
           cmake -S . -B build-ios -G Xcode \
             -DCMAKE_SYSTEM_NAME=iOS \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 \
-            -DCMAKE_PREFIX_PATH="$PWD/../sdk-install" \
-            -DCMAKE_FIND_ROOT_PATH="$PWD/../sdk-install" \
-            -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH \
-            -Drexglue_DIR="$PWD/../sdk-install/lib/cmake/rexglue" \
+            -DREXSDK_DIR="$PWD/../rexglue-sdk" \
+            -DREXGLUE_USE_VULKAN=ON \
             -DUFC3_NATIVE_RENDERER=OFF
           cmake --build build-ios --config Release -- CODE_SIGNING_ALLOWED=NO
 
@@ -66,5 +42,3 @@ jobs:
         with:
           name: UFC3ReX-iOS-IPA
           path: UFC3ReX-unsigned.ipa
-
-
