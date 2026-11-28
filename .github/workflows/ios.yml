@@ -30,7 +30,9 @@ jobs:
             -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 \
             -DREXSDK_DIR="$PWD/../rexglue-sdk" \
             -DREXGLUE_USE_VULKAN=ON \
-            -DUFC3_NATIVE_RENDERER=OFF
+            -DUFC3_NATIVE_RENDERER=OFF \
+            -DTRACY_STATIC=ON \
+            -DTRACY_ENABLE=OFF
           cmake --build build-ios --config Release -- CODE_SIGNING_ALLOWED=NO
 
       - name: Package unsigned IPA
@@ -49,6 +51,7 @@ jobs:
         with:
           name: UFC3ReX-iOS-IPA
           path: UFC3ReX-unsigned.ipa
+
 
 
 
